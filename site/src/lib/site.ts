@@ -10,14 +10,18 @@ export const PERSON = {
   region: "Ontario",
   country: "CA",
   linkedin: "https://www.linkedin.com/in/gerzain",
-  // GitHub profile URL (github.com/LeafWiseLabs) is added when the site repo goes public.
-  github: null as string | null,
+  // GitHub profile; it enters the JSON-LD sameAs list.
+  github: "https://github.com/LeafWiseLabs" as string | null,
   // Neither the booking link nor the email appears in the JSON-LD.
   // Google Calendar appointment page (20 minutes, Google Meet).
   booking: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1aekJKtT99nxQfE4blwy7ZoRdt87WIPHxtjc6lsbviUnBrfqI69coNzT_L3_wJ1TCXA15iBUwG" as string | null,
   // Alias on the site's own domain, forwarded through Cloudflare Email Routing.
   email: "hello@gerzain.ca" as string | null,
 } as const;
+
+// Public repository of this site, linked from the footer and the quick answers.
+export const REPO_URL = "https://github.com/LeafWiseLabs/gerzain.ca";
+export const REPO_LABEL = "github.com/LeafWiseLabs/gerzain.ca";
 
 export const LOCALES = ["en", "es", "fr"] as const;
 export type Locale = (typeof LOCALES)[number];

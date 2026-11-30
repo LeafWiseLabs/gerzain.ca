@@ -49,7 +49,7 @@ export const COPY: Record<Locale, Copy> = {
     footerPrivacy:
       "This site sets no cookies, loads nothing from third parties and keeps no identifiers. Page views are counted per day, without visitors. Do Not Track and Global Privacy Control are honoured.",
     footerCaseStudy:
-      "The site is its own case study: its decisions, privacy audit and analytics are documented in its repository.",
+      "The site is its own case study: its architecture decisions, privacy choices and analytics are documented in its public repository:",
     nav: [
       { label: "Cases", href: "#start-here" },
       { label: "Try it", href: "#try-it" },

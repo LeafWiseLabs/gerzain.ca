@@ -228,7 +228,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   {home.faq.map((f) => (
                     <div key={f.question} className="border-l border-line pl-4">
                       <dt className={h3}>{f.question}</dt>
-                      <dd className={`mt-2 ${body}`}>{f.answer}</dd>
+                      <dd className={`mt-2 ${body}`}>
+                        {f.answer}
+                        {f.link ? (
+                          <>
+                            {" "}
+                            <a href={f.link.href} rel="noopener" className="link">
+                              {f.link.label}
+                            </a>
+                          </>
+                        ) : null}
+                      </dd>
                     </div>
                   ))}
                 </dl>

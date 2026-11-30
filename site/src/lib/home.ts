@@ -1,6 +1,6 @@
 import type { DemoSlug } from "@/lib/demos";
 import type { CredentialIconKind } from "@/components/credential-icon";
-import type { Locale } from "@/lib/site";
+import { REPO_LABEL, REPO_URL, type Locale } from "@/lib/site";
 
 // Home page blocks 5 to 11 (master plan §4.1). Each locale is written from scratch,
 // never translated (D11); a locale is null until its content is complete (D15).
@@ -15,7 +15,8 @@ import type { Locale } from "@/lib/site";
 
 // A principle links to the case that proves it or, failing a case, to its demo.
 export type Principle = { title: string; body: string; caseSlug?: string; demoSlug?: DemoSlug };
-export type FaqItem = { question: string; answer: string };
+// `link` renders after the answer, for the one answer that points off the site.
+export type FaqItem = { question: string; answer: string; link?: { label: string; href: string } };
 export type Domain = { title: string; items: string[] };
 export type Credential = {
   title: string;
@@ -193,7 +194,8 @@ export const HOME: Record<Locale, HomeBlocks | null> = {
       {
         question: "Can I see the code of this site?",
         answer:
-          "The site is its own case study. Its repository is planned to be public, and the link will appear here when it is.",
+          "Yes. The site is its own case study, and its repository is public:",
+        link: { label: REPO_LABEL, href: REPO_URL },
       },
     ],
     contactHeading: "Contact",
