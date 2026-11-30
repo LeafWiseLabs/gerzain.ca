@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+*.local
+*.local.md
+.DS_Store
+dist/
+.lighthouseci/
+# Local-only notes; never committed.
+accesos.json

@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects. The root serves English (ADR-001, no geolocation).
+# www → apex is a zone Redirect Rule in Cloudflare: _redirects cannot match hosts.
+/ /en/ 301

@@ -1,0 +1,8 @@
+packages:
+  - site
+  - services/*
+
+# puppeteer downloads its Chrome at install time; it is the only package
+# allowed to run install scripts (used by scripts/axe-check.mjs).
+onlyBuiltDependencies:
+  - puppeteer

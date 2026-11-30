@@ -1,0 +1,59 @@
+# Quality gate of the site (ADR-001): lint, tests, build, then Lighthouse CI,
+# axe and linkinator against the static export. Runs on every pull request so
+# a regression never reaches main, which Cloudflare Pages deploys to production.
+name: Quality
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Cache the Chrome that puppeteer installs
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/puppeteer
+          key: puppeteer-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - run: pnpm install --frozen-lockfile
+
+      # No-op when the cache above was restored; guards against a restored pnpm
+      # store that skips puppeteer's postinstall.
+      - run: pnpm exec puppeteer browsers install chrome
+
+      - run: pnpm lint
+
+      - run: pnpm test
+
+      # NEXT_PUBLIC_BEACON_URL is unset on purpose: the pages audited here
+      # must not count as visits.
+      - run: pnpm build
+
+      - run: pnpm quality
+
+      - name: Keep the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
+          retention-days: 14

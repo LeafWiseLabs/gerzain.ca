@@ -1,0 +1,42 @@
+# Builds and deploys the beacon service. Run from the repository root:
+#   gcloud builds submit --config cloudbuild.yaml --project <project> --region us-central1
+# Every resource carries the label app=gerzain-ca so the site's own budget sees it.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - services/beacon/Dockerfile
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/gerzain-ca-beacon:${SHORT_SHA}
+      - .
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/gerzain-ca-beacon:${SHORT_SHA}
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - gerzain-ca-beacon
+      - --image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/gerzain-ca-beacon:${SHORT_SHA}
+      - --region=${_REGION}
+      - --platform=managed
+      - --allow-unauthenticated
+      # The org policy forbids allUsers bindings; this is the supported way to serve a public endpoint.
+      - --no-invoker-iam-check
+      - --min-instances=0
+      - --max-instances=2
+      - --memory=256Mi
+      - --cpu=1
+      - --concurrency=80
+      - --timeout=10
+      - --labels=app=gerzain-ca
+      - --set-env-vars=ALLOWED_ORIGIN=https://gerzain.ca,MAX_PER_SECOND=50
+      - --service-account=gerzain-ca-beacon@${PROJECT_ID}.iam.gserviceaccount.com
+substitutions:
+  _REGION: us-central1
+  _REPO: gerzain-ca
+options:
+  logging: CLOUD_LOGGING_ONLY
