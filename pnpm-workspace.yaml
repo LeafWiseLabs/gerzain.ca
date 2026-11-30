@@ -7,8 +7,9 @@ packages:
 onlyBuiltDependencies:
   - puppeteer
 
-# Security overrides for build and test tooling; nothing here reaches the
-# deployed site. Remove each one when its parent ships the patched range.
+# Security overrides for build and test tooling. Neither package runs in the
+# deployed site; postcss-selector-parser does shape the CSS generated at build
+# time. Remove each one when its parent ships the patched range.
 overrides:
   # @tailwindcss/typography pins 6.0.10 exactly; 6.1.5 fixes a quadratic
   # selector-parsing advisory.
