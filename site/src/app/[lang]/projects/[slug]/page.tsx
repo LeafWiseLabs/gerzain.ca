@@ -74,13 +74,15 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         />
 
         <section aria-labelledby="play-h" className="mt-12">
+          {/* Touch screens and narrow screens get a note instead of the game:
+              it is drawn for a 16:9 screen and played with keys or a remote. */}
           <h2 id="play-h" className={h2}>
             {p.play.heading}
           </h2>
-          <div className="mt-5 hidden md:block">
+          <div className="mt-5 hidden md:block pointer-coarse:hidden">
             <GamePlayer src={GAME_SRC} copy={p.play} />
           </div>
-          <p className={`mt-4 md:hidden ${body}`}>{p.play.phone}</p>
+          <p className={`mt-4 md:hidden pointer-coarse:block ${body}`}>{p.play.phone}</p>
         </section>
 
         {p.blocks.map((b, i) => (

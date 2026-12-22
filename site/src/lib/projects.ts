@@ -53,14 +53,14 @@ export const PROJECTS: Record<Locale, ProjectsCopy | null> = {
         slug: "toques-toques",
         title: "Toques, toques",
         tag: "Family trivia game · TV and browser",
-        line: "A pixel-art trivia game for a family gathering. Every wrong answer gives the player a simulated electric shock, and the voltage keeps climbing until the turn is over.",
+        line: "A pixel-art trivia game for a family gathering. A wrong answer on your turn gives you a simulated electric shock, and the voltage keeps climbing until the turn is over.",
         language: "The game is in Spanish.",
         blocks: [
           {
             heading: "How it plays",
             paragraphs: [
-              "Players answer out loud and whoever holds the keyboard or the remote marks the answer. The first miss switches the current on, and it stays on for the rest of the turn: 5 volts, then 12, 25, 50 and 110, and at the fifth miss a blackout and a dare. The turn ends when the player reaches the agreed number of right answers, and only then does the current switch off.",
-              "Anyone else can steal the points of a missed question, and loses them on a wrong guess; the shocks stay with the player whose turn it is. At the end of each round the whole room votes on who gets a family shock.",
+              "Players answer out loud and whoever holds the keyboard or the remote marks the answer. The first miss switches the current on, and it stays on for the rest of the turn: 5 volts, then 12, 25, 50 and 110, and at the fifth miss a blackout and a dare. The turn ends when the player reaches the agreed number of right answers; the current switches off and the next player starts at zero.",
+              "Anyone else can try to steal half the points of a missed question, and loses that half on a wrong guess; the shocks stay with the player whose turn it is. At the end of each round the whole room votes on who gets a family shock.",
             ],
           },
           {
@@ -70,7 +70,7 @@ export const PROJECTS: Record<Locale, ProjectsCopy | null> = {
               "The rules live in an engine kept apart from the screen, and the test suite plays 2,000 simulated games against it. Each game checks that the right answer survives the shuffle, that every miss raises the voltage, that a failed steal costs points and never a shock, and that every player gets the same number of turns. Across those games the right answer lands in each of the four positions a quarter of the time, within two points.",
               "300 questions in eight categories and three levels, each with its own recorded reading. Every recording was transcribed and checked against the question it reads.",
               "It is played from the sofa, with the remote's arrows, OK and Back. The game draws its own on-screen keyboard for names, because the TV's keyboard did not open on the set it was tested on. Flashing stays below three times per second, and a gentle-motion setting removes the shaking and the flashes.",
-              "I set the rules and changed them after the first family test; an AI coding agent wrote most of the code under that direction, and the simulated games are how its work was checked.",
+              "I set the rules and changed them after playing the first version; an AI coding agent wrote most of the code under that direction, and the simulated games are how its work was checked.",
             ],
           },
         ],
@@ -83,7 +83,7 @@ export const PROJECTS: Record<Locale, ProjectsCopy | null> = {
         play: {
           heading: "Play it here",
           button: "Play in the browser",
-          note: "Loads a 13 MB file and plays sound. The names you type stay in this browser; the game sends nothing anywhere.",
+          note: "Loads a 13 MB file and plays sound. The names you type stay in this browser. The game makes no requests of its own; it reads names with the browser's speech voice, which on some systems is an online service.",
           keys: "Enter to start. Arrows and Enter to move, 1 to 4 to answer, P to pause.",
           fullscreen: "Full screen",
           close: "Close the game",
