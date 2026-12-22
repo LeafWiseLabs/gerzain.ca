@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CASES } from "@/lib/content";
 import { DEMOS } from "@/lib/demos";
+import { PROJECTS } from "@/lib/projects";
 import { ENABLED_LOCALES, absoluteUrl, languageAlternates, localePath } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -22,5 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: languageAlternates(`demos/${d.slug}`) },
     })),
   );
-  return [...home, ...cases, ...demos];
+  const projects = ENABLED_LOCALES.flatMap((lang) =>
+    (PROJECTS[lang]?.projects ?? []).map((p) => ({
+      url: absoluteUrl(localePath(lang, `projects/${p.slug}`)),
+      alternates: { languages: languageAlternates(`projects/${p.slug}`) },
+    })),
+  );
+  return [...home, ...cases, ...demos, ...projects];
 }

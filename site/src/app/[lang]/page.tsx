@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { CASES, UPCOMING } from "@/lib/content";
 import { COPY } from "@/lib/copy";
 import { DEMOS } from "@/lib/demos";
+import { PROJECTS } from "@/lib/projects";
 import { HOME } from "@/lib/home";
 import { PERSON, isLocale, localePath } from "@/lib/site";
 
@@ -24,6 +25,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const upcoming = UPCOMING[lang];
   const home = HOME[lang];
   const demos = DEMOS[lang];
+  const projects = PROJECTS[lang];
 
   return (
     <>
@@ -219,6 +221,33 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   {home.about}
                 </p>
               </section>
+
+              {projects ? (
+                <section id="off-the-clock" aria-labelledby="off-the-clock-h" className={section}>
+                  <h2 id="off-the-clock-h" className={h2}>
+                    {projects.heading}
+                  </h2>
+                  <p className="mt-3 max-w-xl text-[14.5px] text-muted">{projects.lead}</p>
+                  <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+                    {projects.projects.map((p) => (
+                      <li key={p.slug} className="card flex flex-col p-6">
+                        <p className={tag}>{p.tag}</p>
+                        <h3 className={`mt-4 ${h3}`}>
+                          <Link href={localePath(lang, `projects/${p.slug}`)} className="hover:text-accent">
+                            {p.title}
+                          </Link>
+                        </h3>
+                        <p className={`mt-2 flex-1 ${body}`}>{p.line}</p>
+                        <p className="mt-5">
+                          <Link href={localePath(lang, `projects/${p.slug}`)} className="btn btn--ghost btn--sm">
+                            {projects.open}
+                          </Link>
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
 
               <section id="faq" aria-labelledby="faq-h" className={section}>
                 <h2 id="faq-h" className={h2}>

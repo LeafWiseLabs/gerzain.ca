@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers.
+# The game is a standalone file loaded inside the project page; the page is
+# what search engines should list, not the file.
+/games/*
+  X-Robots-Tag: noindex
