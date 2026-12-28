@@ -11,7 +11,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@google-cloud/firestore": "^7"
+    "@google-cloud/firestore": "^9.4.1"
   },
   "devDependencies": {
     "@types/node": "^22",
