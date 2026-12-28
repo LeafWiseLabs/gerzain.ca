@@ -7,7 +7,7 @@
 | Decide | Gerz |
 | Relacionado | Documentos internos: plan maestro §4 (arquitectura de la página) y diseño del agente descartado; conexiones #11 (presupuesto de nube) y #21 (gateway de modelos) |
 
-> **Sobre las referencias:** este ADR es la copia pública de un registro interno. Los identificadores `D` y `#`, el "plan maestro", ADR-002, MEMORY y AGENTS apuntan a documentos de un repositorio privado que no se publica; se conservan para que el texto coincida con el original, y ninguna decisión depende de leerlos.
+> **Sobre las referencias:** este ADR es la copia pública, adaptada para publicarse, de un registro interno. Los identificadores `D` y `#`, el "plan maestro", ADR-002, MEMORY y AGENTS apuntan a documentos de un repositorio privado que no se publica; ninguna decisión depende de leerlos.
 
 > **Nota del 2026-10-01 (D43):** el agente Gerzaín IA se descartó antes de construirse. Las menciones a su panel, a su endpoint y a la Fase 5 en este ADR quedan como registro de la decisión original; `services/` solo aloja el beacon.
 
