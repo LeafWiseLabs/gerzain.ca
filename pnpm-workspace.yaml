@@ -7,6 +7,11 @@ packages:
 onlyBuiltDependencies:
   - puppeteer
 
+# New versions wait 14 days (in minutes) before they can enter the lockfile, so
+# a compromised release has time to be caught. Only resolution is affected;
+# installs from the lockfile are not.
+minimumReleaseAge: 20160
+
 # Security overrides for build and test tooling. Neither package runs in the
 # deployed site; postcss-selector-parser does shape the CSS generated at build
 # time. Remove each one when its parent ships the patched range.

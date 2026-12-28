@@ -2,6 +2,9 @@
   "name": "gerzain-ca",
   "private": true,
   "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=22.19"
+  },
   "scripts": {
     "dev": "pnpm --filter site dev",
     "build": "pnpm --filter site build",
@@ -11,7 +14,7 @@
   },
   "devDependencies": {
     "@lhci/cli": "0.16.1",
-    "axe-core": "4.13.0",
+    "axe-core": "4.14.0",
     "linkinator": "8.1.0",
     "puppeteer": "25.17.0",
     "serve": "14.2.8"

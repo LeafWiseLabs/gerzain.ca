@@ -55,7 +55,7 @@ pnpm test
 pnpm quality   # Lighthouse CI, axe (WCAG 2.2 AA) and linkinator against site/out/
 ```
 
-Requires Node 22 and pnpm 10.
+Requires Node 22.19 or later (`.nvmrc` pins the version used in CI) and pnpm 10.
 
 ## Quality gate
 

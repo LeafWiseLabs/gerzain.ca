@@ -58,7 +58,6 @@ export function SiteHeader({ lang, copy }: { lang: Locale; copy: Copy }) {
         <Link
           href={localePath(lang)}
           onClick={close}
-          aria-label={PERSON.name}
           className="appear appear--scale relative z-[80] inline-flex items-center gap-2.5 justify-self-start text-[15.5px] font-semibold tracking-[-0.03em]"
           style={{ "--d": "0.08s" } as React.CSSProperties}
         >
