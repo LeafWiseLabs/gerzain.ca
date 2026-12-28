@@ -64,7 +64,7 @@ export const HOME: Record<Locale, HomeBlocks | null> = {
       {
         title: "Human judgment decides.",
         body: "In clinical work the AI suggests and pre-fills; the professional decides, and the AI never speaks to the person seeking help. An autonomous agent gets a human gate before it touches a credential. This is a design constraint written into the system, not a disclaimer.",
-        caseSlug: "agent-and-method",
+        caseSlug: "clinical-ai-honest-measurement",
       },
       {
         title: "Measure honestly, publish the ceiling.",
