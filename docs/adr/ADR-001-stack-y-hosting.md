@@ -3,9 +3,11 @@
 | Campo | Valor |
 |---|---|
 | Estado | **Aceptado** (v1.0, 2026-09-28, con las cuatro respuestas de Gerz al final; D33). Historial: v0.1 del 2026-09-09; v0.2 del 2026-09-10 añadió rutas por idioma, datos estructurados y repo público (auditoría interna, cambio 7) |
-| Contexto | Fase 2 del plan (`docs/00-plan-maestro.md` §6). Dominio registrado; DNS ya en Cloudflare (zona activa desde el 10-sep) |
+| Contexto | Fase 2 del plan maestro (§6). Dominio registrado; DNS ya en Cloudflare (zona activa desde el 10-sep) |
 | Decide | Gerz |
-| Relacionado | `docs/00-plan-maestro.md` §4 (arquitectura de la página); `docs/03-gerzain-ia.md`; conexiones #11 (presupuesto de nube) y #21 (gateway de modelos) |
+| Relacionado | Documentos internos: plan maestro §4 (arquitectura de la página) y diseño del agente descartado; conexiones #11 (presupuesto de nube) y #21 (gateway de modelos) |
+
+> **Sobre las referencias:** este ADR es la copia pública, adaptada para publicarse, de un registro interno. Los identificadores `D` y `#`, el "plan maestro", ADR-002, MEMORY y AGENTS apuntan a documentos de un repositorio privado que no se publica; ninguna decisión depende de leerlos.
 
 > **Nota del 2026-10-01 (D43):** el agente Gerzaín IA se descartó antes de construirse. Las menciones a su panel, a su endpoint y a la Fase 5 en este ADR quedan como registro de la decisión original; `services/` solo aloja el beacon.
 
@@ -44,7 +46,7 @@ Next.js App Router con SSR y route handlers, imagen en Cloud Run con mínimo de 
 
 Next.js con `output: 'export'` en Cloudflare Pages para la página y las demos. Un servicio pequeño en Cloud Run (puede ser un segundo proyecto Next.js solo con route handlers, o FastAPI) que expone dos rutas: el beacon de analíticos y el endpoint del agente. Firestore para los contadores. Cloudflare enruta `gerzain.ca/api/*` al servicio de Cloud Run y sirve todo lo demás desde Pages.
 
-- A favor: la página nunca sufre arranque en frío y cuesta cero; los servicios viven en la nube del portafolio, junto al gateway y bajo el mismo presupuesto con alertas; el arranque en frío solo afecta al agente, que ya tiene una espera natural de respuesta del modelo; reutiliza el patrón de analíticos de Help Wanted sin adaptarlo a KV.
+- A favor: la página nunca sufre arranque en frío y cuesta cero; los servicios viven en la nube del portafolio, junto al gateway y bajo el mismo presupuesto con alertas; el arranque en frío solo afecta al agente, que ya tiene una espera natural de respuesta del modelo; reutiliza el patrón de analíticos de la plataforma de aprendizaje anónima sin adaptarlo a KV.
 - En contra: dos despliegues en lugar de uno; el export estático de Next.js renuncia a `next/image` con optimización y a las server actions, que este sitio no necesita; hay que cuidar el enrutamiento en Cloudflare para que `/api/*` vaya a Cloud Run sin caché.
 
 ### D. Astro estático en Cloudflare Pages
